@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: toggle by adding `.dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ── Color ramps (mode-independent) ─────────────────────────────── */
+
+  /* gold — primary brand accent */
+  --color-gold-50: #fdf9f2;
+  --color-gold-100: #f8f0e0;
+  --color-gold-200: #efe0c3;
+  --color-gold-300: #e3cda4;
+  --color-gold-400: #d8ba8c;
+  --color-gold-500: #c9a875;
+  --color-gold-600: #a8884d;
+  --color-gold-700: #8a6d38;
+  --color-gold-800: #6d5228;
+  --color-gold-900: #503a1a;
+  --color-gold-950: #2b1f0c;
+
+  /* ink — dark navy text / dark-mode surfaces */
+  --color-ink-50: #f5f6f8;
+  --color-ink-100: #e8ecf1;
+  --color-ink-200: #b0b7c3;
+  --color-ink-300: #828b99;
+  --color-ink-400: #9ca3af;
+  --color-ink-500: #6b7280;
+  --color-ink-600: #3a4763;
+  --color-ink-700: #2a3552;
+  --color-ink-800: #1e2a44;
+  --color-ink-900: #15233f;
+  --color-ink-950: #0b1424;
+
+  /* canvas — warm background / surface / border */
+  --color-canvas-50: #ffffff;
+  --color-canvas-100: #faf8f4;
+  --color-canvas-200: #f4efe5;
+  --color-canvas-300: #ede6d6;
+  --color-canvas-400: #e8e2d4;
+  --color-canvas-500: #d8cfb8;
+  --color-canvas-600: #c4b99a;
+  --color-canvas-700: #a09275;
+  --color-canvas-800: #7d7055;
+  --color-canvas-900: #5a5038;
+  --color-canvas-950: #38311f;
+
+  /* signal — secondary / info (cyan) */
+  --color-signal-50: #ebf5f8;
+  --color-signal-100: #d2eaf0;
+  --color-signal-200: #a7d5e2;
+  --color-signal-300: #76bbd0;
+  --color-signal-400: #56a4bb;
+  --color-signal-500: #3d8fa8;
+  --color-signal-600: #2e7891;
+  --color-signal-700: #226175;
+  --color-signal-800: #164a59;
+  --color-signal-900: #0d3340;
+  --color-signal-950: #071e28;
+
+  /* sage — success (green) */
+  --color-sage-50: #edf5f0;
+  --color-sage-100: #d7ebe0;
+  --color-sage-200: #b1d8c2;
+  --color-sage-300: #85bfa1;
+  --color-sage-400: #6ca884;
+  --color-sage-500: #5c8c6b;
+  --color-sage-600: #4a7457;
+  --color-sage-700: #3a5c44;
+  --color-sage-800: #2b4432;
+  --color-sage-900: #1c2e21;
+  --color-sage-950: #0f1c14;
+
+  /* oxblood — error (red) */
+  --color-oxblood-50: #faf0ef;
+  --color-oxblood-100: #f4d8d6;
+  --color-oxblood-200: #eaa8a5;
+  --color-oxblood-300: #dc7770;
+  --color-oxblood-400: #c25b53;
+  --color-oxblood-500: #a8453c;
+  --color-oxblood-600: #8b3530;
+  --color-oxblood-700: #6e2726;
+  --color-oxblood-800: #521d1b;
+  --color-oxblood-900: #371311;
+  --color-oxblood-950: #1f0b09;
+
+  /* warning — amber */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-800: #92400e;
+  --color-warning-900: #78350f;
+  --color-warning-950: #451a03;
+
+  /* neutral — UI chrome (Tailwind-gray-like) */
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-400: #9ca3af;
+  --color-neutral-500: #6b7280;
+  --color-neutral-600: #4b5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #111827;
+  --color-neutral-950: #030712;
+
+  /* danger — vivid red (distinct from oxblood) */
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-200: #fecaca;
+  --color-danger-300: #fca5a5;
+  --color-danger-400: #f87171;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-danger-800: #991b1b;
+  --color-danger-900: #7f1d1d;
+
+  /* blue accent */
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #378add;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e3a8a;
+
+  /* purple accent */
+  --color-purple-400: #a78bfa;
+  --color-purple-500: #8b5cf6;
+  --color-purple-600: #7c3aed;
+  --color-purple-700: #6d28d9;
+  --color-purple-800: #534ab7;
+  --color-purple-900: #3b1f8c;
+
+  /* ── Semantic solids (mode-independent: main / light / dark) ────── */
+  --color-primary: #c9a875;
+  --color-primary-light: #e3cda4;
+  --color-primary-dark: #8a6d38;
+  --color-secondary: #3d8fa8;
+  --color-secondary-light: #76bbd0;
+  --color-secondary-dark: #226175;
+  --color-info: #3d8fa8;
+  --color-info-light: #76bbd0;
+  --color-info-dark: #226175;
+  --color-success: #5c8c6b;
+  --color-success-light: #85bfa1;
+  --color-success-dark: #3a5c44;
+  --color-warn: #f59e0b;
+  --color-warn-light: #fcd34d;
+  --color-warn-dark: #b45309;
+  --color-error: #a8453c;
+  --color-error-light: #dc7770;
+  --color-error-dark: #6e2726;
+
+  /* ── Fonts ──────────────────────────────────────────────────────── */
+  --font-sans: var(--font-outfit), Outfit, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* ── Breakpoints (min-width, mirrors temp MUI theme) ────────────── */
+  --breakpoint-xs: 360px;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-xxl: 1760px;
+
+  /* ── Radii ──────────────────────────────────────────────────────── */
+  --radius-card: 10px;
+  --radius-modal: 24px;
+
+  /* ── Shadows (from MUI elevation ramp) ──────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 3px 14px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 6px 30px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 9px 46px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Mode-flipping surface / text / divider tokens ────────────────── */
+:root {
+  --background: #faf8f4; /* canvas-100 */
+  --surface: #ffffff; /* canvas-50 */
+  --foreground: #15233f; /* ink-900 */
+  --muted: #3a4763; /* ink-600 */
+  --text-disabled: rgba(21, 35, 63, 0.38);
+  --label: #5a6371;
+  --divider: #e8e2d4; /* canvas-400 */
+  --action-hover: rgba(21, 35, 63, 0.05);
+  --action-selected: rgba(21, 35, 63, 0.1);
+  --shadow-card: 0 5px 22px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.03);
+}
+
+.dark {
+  --background: #0b1424; /* ink-950 */
+  --surface: #1e2a44; /* ink-800 */
+  --foreground: #f2efe8;
+  --muted: #b0b7c3; /* ink-200 */
+  --text-disabled: rgba(242, 239, 232, 0.38);
+  --label: #5a6371;
+  --divider: rgba(255, 255, 255, 0.1);
+  --action-hover: rgba(255, 255, 255, 0.08);
+  --action-selected: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 5px 22px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.15);
+}
+
+/* Register flipping tokens as Tailwind color utilities (bg-background, text-foreground, …). */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-label: var(--label);
+  --color-divider: var(--divider);
+  --shadow-card: var(--shadow-card);
+}
+
+/* Keep the theme's 10px-rem base so ported rem values transfer 1:1. */
+html {
+  font-size: 62.5%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 1.6rem; /* 16px */
+  line-height: 1.5;
+}
